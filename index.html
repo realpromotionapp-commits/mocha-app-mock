@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>猫カフェMOCHA 公式アプリ モック</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
+
+  :root{
+    --cream:#F4EDE0;
+    --cream2:#EDE3D2;
+    --card:#FFFDF9;
+    --mocha:#5C3D2A;
+    --mocha2:#8A6A4B;
+    --latte:#C9AE8B;
+    --latte-soft:#E7D8C2;
+    --milk:#FBF6EE;
+    --pink:#E39B93;
+    --pink-soft:#F5D9D3;
+    --gold:#C8963E;
+    --green:#7FA98A;
+    --text:#3E2E23;
+    --muted:#A08C79;
+    --line:#EBE0CE;
+    --shadow:0 8px 24px rgba(92,61,42,.10);
+    --shadow-lg:0 16px 40px rgba(92,61,42,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #EFE4D2 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, #E7D6BE 0%, transparent 55%),
+      #E9DDC8;
+    color:var(--text);
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;
+    padding:34px 16px 60px;
+  }
+
+  /* ---------- Intro / caption ---------- */
+  .intro{max-width:920px;text-align:center;margin-bottom:26px;}
+  .intro .kicker{font-family:'Zen Maru Gothic';font-weight:700;letter-spacing:.28em;color:var(--mocha2);font-size:12px;margin-bottom:10px;}
+  .intro h1{font-family:'Zen Maru Gothic';font-weight:900;font-size:26px;color:var(--mocha);letter-spacing:.02em;}
+  .intro p{color:#6B5646;font-size:13.5px;margin-top:10px;line-height:1.8;}
+  .intro .tag{display:inline-block;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:12px;color:var(--mocha2);font-weight:700;box-shadow:var(--shadow);}
+
+  /* ---------- phones row ---------- */
+  .stage{display:flex;flex-wrap:wrap;gap:40px 34px;justify-content:center;align-items:flex-start;max-width:1500px;}
+  .device-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .device-label{font-family:'Zen Maru Gothic';font-weight:700;font-size:13px;color:var(--mocha);background:#fff;border:1px solid var(--line);padding:5px 14px;border-radius:999px;box-shadow:var(--shadow);}
+  .device-label span{color:var(--pink);}
+
+  /* ---------- iPhone frame ---------- */
+  .phone{
+    position:relative;width:322px;height:678px;border-radius:52px;
+    background:#221812;padding:11px;
+    box-shadow:var(--shadow-lg), 0 2px 0 #3a2a20 inset;
+  }
+  .phone::after{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);
+    width:104px;height:26px;background:#221812;border-radius:0 0 16px 16px;z-index:40;}
+  .screen{
+    position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;
+    background:var(--cream);
+  }
+  .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:76px;}
+  .scroll::-webkit-scrollbar{width:0;}
+
+  /* status bar */
+  .statusbar{position:sticky;top:0;z-index:30;height:44px;display:flex;align-items:flex-end;justify-content:space-between;
+    padding:0 22px 6px;font-size:12px;font-weight:700;color:var(--mocha);pointer-events:none;
+    background:linear-gradient(var(--appbar-bg,var(--cream)) 60%, transparent);}
+  .statusbar .dots{display:flex;gap:5px;align-items:center;}
+  .statusbar .bat{width:22px;height:11px;border:1.5px solid var(--mocha);border-radius:3px;position:relative;opacity:.85;}
+  .statusbar .bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:14px;background:var(--mocha);border-radius:1px;}
+
+  /* ---------- app header ---------- */
+  .appbar{display:flex;align-items:center;justify-content:space-between;padding:2px 18px 14px;}
+  .appbar img.logo{height:26px;filter:brightness(.35) sepia(.4) hue-rotate(-8deg);opacity:.92;}
+  .appbar .bell{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;position:relative;font-size:15px;}
+  .appbar .bell::after{content:"";position:absolute;top:8px;right:9px;width:7px;height:7px;background:var(--pink);border-radius:50%;border:1.5px solid #fff;}
+
+  section.pad{padding:0 16px;}
+  .h-row{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px;}
+  .h-row h2{font-family:'Zen Maru Gothic';font-weight:800;font-size:16px;color:var(--mocha);display:flex;align-items:center;gap:7px;}
+  .h-row a{font-size:11px;color:var(--muted);font-weight:700;}
+
+  /* hero oshi card (home) */
+  .oshi-hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);height:300px;}
+  .oshi-hero img{width:100%;height:100%;object-fit:cover;}
+  .oshi-hero .ribbon{position:absolute;top:14px;left:14px;background:var(--pink);color:#fff;font-family:'Zen Maru Gothic';font-weight:700;font-size:11px;padding:6px 13px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+  .oshi-hero .status{position:absolute;top:14px;right:14px;background:rgba(127,169,138,.95);color:#fff;font-weight:700;font-size:11px;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:5px;}
+  .oshi-hero .status.off{background:rgba(160,140,121,.9);}
+  .oshi-hero .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 18px 16px;color:#fff;
+    background:linear-gradient(transparent, rgba(48,32,22,.82));}
+  .oshi-hero .cap .n{font-family:'Zen Maru Gothic';font-weight:900;font-size:22px;letter-spacing:.03em;}
+  .oshi-hero .cap .sub{font-size:11.5px;opacity:.92;margin-top:3px;}
+  .oshi-hero .cap .msg{margin-top:9px;font-size:12px;background:rgba(255,255,255,.16);backdrop-filter:blur(3px);border-radius:12px;padding:8px 11px;line-height:1.5;}
+
+  /* announce banner */
+  .banner{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#6B4630,#8A6A4B);color:#fff;border-radius:20px;padding:14px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .banner::before{content:"🗳";position:absolute;right:-6px;bottom:-14px;font-size:64px;opacity:.16;}
+  .banner.adopt-b::before{content:"🏠";}
+  .banner .b-ico{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px;flex:none;}
+  .banner .b-t{font-family:'Zen Maru Gothic';font-weight:800;font-size:14px;}
+  .banner .b-s{font-size:11px;opacity:.9;margin-top:2px;}
+  .banner .b-go{margin-left:auto;background:#fff;color:var(--mocha);font-weight:800;font-size:11px;padding:8px 13px;border-radius:999px;flex:none;}
+
+  /* quick tiles */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+  .quick .q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 4px 10px;text-align:center;box-shadow:var(--shadow);}
+  .quick .q .qi{width:40px;height:40px;margin:0 auto 6px;border-radius:13px;display:grid;place-items:center;font-size:19px;}
+  .quick .q .qt{font-size:10.5px;font-weight:700;color:var(--mocha);}
+
+  /* cat row (horizontal) */
+  .catrow{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;}
+  .catrow::-webkit-scrollbar{height:0;}
+  .mini{flex:none;width:110px;scroll-snap-align:start;}
+  .mini .ph{position:relative;width:110px;height:130px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);}
+  .mini .ph img{width:100%;height:100%;object-fit:cover;}
+  .mini .badge{position:absolute;top:7px;left:7px;font-size:9px;font-weight:700;color:#fff;background:var(--green);padding:3px 8px;border-radius:999px;}
+  .mini .badge.off{background:var(--muted);}
+  .mini .heart{position:absolute;top:6px;right:6px;width:22px;height:22px;background:rgba(255,255,255,.9);border-radius:50%;display:grid;place-items:center;font-size:11px;}
+  .mini .nm{font-family:'Zen Maru Gothic';font-weight:700;font-size:12.5px;margin-top:7px;color:var(--mocha);text-align:center;}
+  .mini .br{font-size:9.5px;color:var(--muted);text-align:center;margin-top:1px;}
+
+  /* today cats grid */
+  .storebar{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;}
+  .storebar::-webkit-scrollbar{height:0;}
+  .chip{flex:none;font-size:12px;font-weight:700;padding:8px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--mocha2);box-shadow:var(--shadow);}
+  .chip.on{background:var(--mocha);color:#fff;border-color:var(--mocha);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  .gcard{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+  .gcard .gp{position:relative;height:132px;}
+  .gcard .gp img{width:100%;height:100%;object-fit:cover;}
+  .gcard .st{position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:700;color:#fff;background:var(--green);padding:3px 9px;border-radius:999px;}
+  .gcard .st.off{background:var(--muted);}
+  .gcard .hh{position:absolute;top:7px;right:7px;width:24px;height:24px;background:rgba(255,255,255,.92);border-radius:50%;display:grid;place-items:center;font-size:12px;box-shadow:var(--shadow);}
+  .gcard .gi{padding:9px 11px 12px;}
+  .gcard .gi .n{font-family:'Zen Maru Gothic';font-weight:700;font-size:13.5px;color:var(--mocha);}
+  .gcard .gi .b{font-size:10px;color:var(--muted);margin-top:2px;}
+  .gcard .gi .time{margin-top:7px;font-size:10px;color:var(--mocha2);font-weight:700;background:var(--milk);border:1px solid var(--line);border-radius:8px;padding:4px 7px;display:inline-block;}
+
+  /* oshi profile screen */
+  .prof-hero{position:relative;height:330px;}
+  .prof-hero img{width:100%;height:100%;object-fit:cover;}
+  .prof-hero .back{position:absolute;top:6px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:16px;box-shadow:var(--shadow);z-index:5;}
+  .prof-hero .grad{position:absolute;inset:0;background:linear-gradient(transparent 55%, rgba(48,32,22,.85));}
+  .prof-hero .info{position:absolute;left:0;right:0;bottom:0;padding:0 20px 18px;color:#fff;}
+  .prof-hero .info .n{font-family:'Zen Maru Gothic';font-weight:900;font-size:26px;}
+  .prof-hero .info .meta{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .prof-hero .info .meta span{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.2);backdrop-filter:blur(3px);padding:5px 11px;border-radius:999px;}
+  .followbtn{position:absolute;bottom:16px;right:18px;background:var(--pink);color:#fff;font-family:'Zen Maru Gothic';font-weight:800;font-size:12px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 14px rgba(227,155,147,.5);display:flex;gap:6px;align-items:center;}
+
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 16px;box-shadow:var(--shadow);margin-top:14px;}
+  .pcard h3{font-family:'Zen Maru Gothic';font-size:13px;color:var(--mocha);font-weight:800;margin-bottom:11px;display:flex;align-items:center;gap:6px;}
+  .prof-attr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .prof-attr .a{background:var(--milk);border-radius:13px;padding:9px 11px;}
+  .prof-attr .a .k{font-size:9.5px;color:var(--muted);font-weight:700;}
+  .prof-attr .a .v{font-size:12.5px;color:var(--mocha);font-weight:700;margin-top:3px;}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .cal .d{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--milk);color:var(--muted);position:relative;}
+  .cal .d.work{background:var(--pink-soft);color:var(--mocha);}
+  .cal .d.work::after{content:"🐾";position:absolute;bottom:1px;font-size:7px;}
+  .cal .d.today{outline:2px solid var(--pink);}
+  .cal .dow{font-size:9px;color:var(--muted);text-align:center;font-weight:700;padding-bottom:2px;}
+  .photo-month{display:flex;gap:11px;align-items:center;background:linear-gradient(120deg,var(--pink-soft),#F7E7DE);border-radius:16px;padding:12px;border:1px dashed var(--pink);}
+  .photo-month .pm-ph{width:70px;height:70px;border-radius:13px;overflow:hidden;flex:none;box-shadow:var(--shadow);}
+  .photo-month .pm-ph img{width:100%;height:100%;object-fit:cover;}
+  .photo-month .pm-t{font-family:'Zen Maru Gothic';font-weight:800;font-size:13px;color:var(--mocha);}
+  .photo-month .pm-s{font-size:10.5px;color:var(--mocha2);margin-top:3px;line-height:1.5;}
+  .photo-month .pm-b{margin-top:7px;font-size:10px;font-weight:800;color:#fff;background:var(--pink);display:inline-block;padding:5px 11px;border-radius:999px;}
+
+  /* stamp screen */
+  .memcard{background:linear-gradient(125deg,#5C3D2A,#8A6A4B);border-radius:24px;padding:18px;color:#fff;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+  .memcard::after{content:"🐱";position:absolute;right:-10px;top:-16px;font-size:90px;opacity:.12;}
+  .memcard .mc-top{display:flex;justify-content:space-between;align-items:center;}
+  .memcard .rank{font-family:'Zen Maru Gothic';font-weight:800;font-size:12px;background:rgba(255,255,255,.2);padding:5px 12px;border-radius:999px;}
+  .memcard .mc-name{font-family:'Zen Maru Gothic';font-weight:900;font-size:20px;margin-top:14px;}
+  .memcard .mc-id{font-size:11px;opacity:.8;margin-top:2px;letter-spacing:.05em;}
+  .memcard .qr{background:#fff;width:76px;height:76px;border-radius:14px;position:absolute;right:18px;bottom:18px;padding:7px;}
+  .memcard .qr svg{width:100%;height:100%;}
+  .stampcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:var(--shadow);margin-top:15px;}
+  .stampgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;margin-top:6px;}
+  .stampgrid .s{aspect-ratio:1;border-radius:50%;background:var(--milk);border:2px dashed var(--latte);display:grid;place-items:center;font-size:19px;color:var(--latte);}
+  .stampgrid .s.on{background:var(--pink-soft);border:2px solid var(--pink);color:var(--pink);}
+  .stampgrid .s.reward{background:var(--gold);border:2px solid var(--gold);color:#fff;font-size:16px;box-shadow:0 6px 14px rgba(200,150,62,.4);}
+  .stamp-note{text-align:center;font-size:11px;color:var(--muted);margin-top:13px;}
+  .stamp-note b{color:var(--pink);}
+  .coupon{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);margin-top:11px;}
+  .coupon .cl{width:74px;flex:none;background:linear-gradient(160deg,var(--pink),#D98079);color:#fff;display:grid;place-items:center;text-align:center;position:relative;}
+  .coupon .cl .big{font-family:'Zen Maru Gothic';font-weight:900;font-size:15px;line-height:1.1;}
+  .coupon .cl::after{content:"";position:absolute;right:-6px;top:0;bottom:0;width:12px;background:radial-gradient(circle at 0 6px, transparent 0 5px, var(--card) 5px) 0 0/12px 14px repeat-y;}
+  .coupon .cr{padding:11px 13px;flex:1;}
+  .coupon .cr .t{font-family:'Zen Maru Gothic';font-weight:800;font-size:13px;color:var(--mocha);}
+  .coupon .cr .s{font-size:10.5px;color:var(--muted);margin-top:3px;}
+  .coupon .cr .exp{font-size:9.5px;color:var(--pink);font-weight:700;margin-top:6px;}
+  .coupon .use{align-self:center;margin:0 12px 0 auto;background:var(--mocha);color:#fff;font-weight:800;font-size:10.5px;padding:8px 12px;border-radius:999px;flex:none;}
+
+  /* election screen */
+  .elect-hero{background:linear-gradient(130deg,#6B4630,#9A7550);border-radius:24px;padding:20px 18px;color:#fff;box-shadow:var(--shadow-lg);text-align:center;position:relative;overflow:hidden;}
+  .elect-hero::before{content:"👑";position:absolute;left:-8px;top:-10px;font-size:70px;opacity:.15;}
+  .elect-hero .et{font-family:'Zen Maru Gothic';font-weight:900;font-size:19px;letter-spacing:.04em;}
+  .elect-hero .es{font-size:11px;opacity:.9;margin-top:6px;}
+  .elect-hero .timer{display:inline-flex;gap:6px;margin-top:12px;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 15px;font-size:11px;font-weight:700;}
+  .podium{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:18px 0 4px;}
+  .pod{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .pod .pph{border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:var(--shadow);}
+  .pod .pph img{width:100%;height:100%;object-fit:cover;}
+  .pod.p1 .pph{width:84px;height:84px;border-color:var(--gold);}
+  .pod.p2 .pph{width:64px;height:64px;border-color:#C9C2B6;}
+  .pod.p3 .pph{width:64px;height:64px;border-color:#CDA07A;}
+  .pod .crown{font-size:20px;margin-bottom:-4px;}
+  .pod .pn{font-family:'Zen Maru Gothic';font-weight:800;font-size:12px;color:var(--mocha);}
+  .pod .pv{font-size:10px;color:var(--pink);font-weight:800;}
+  .pod .rk{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:-30px;position:relative;z-index:2;}
+  .pod.p2 .rk{background:#B7B0A4;}
+  .pod.p3 .rk{background:#C48F63;}
+  .voterow{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:var(--shadow);margin-top:10px;}
+  .voterow .vr{font-family:'Zen Maru Gothic';font-weight:800;font-size:14px;color:var(--muted);width:20px;text-align:center;}
+  .voterow .va{width:44px;height:44px;border-radius:13px;overflow:hidden;flex:none;}
+  .voterow .va img{width:100%;height:100%;object-fit:cover;}
+  .voterow .vi{flex:1;}
+  .voterow .vi .n{font-family:'Zen Maru Gothic';font-weight:700;font-size:13px;color:var(--mocha);}
+  .voterow .vi .bar{height:6px;border-radius:999px;background:var(--milk);margin-top:5px;overflow:hidden;}
+  .voterow .vi .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--gold));}
+  .voterow .vote{background:var(--pink);color:#fff;font-weight:800;font-size:11px;padding:9px 14px;border-radius:999px;flex:none;box-shadow:0 5px 12px rgba(227,155,147,.45);}
+
+  /* goods screen */
+  .goods-hd{background:linear-gradient(120deg,var(--latte-soft),#F1E4CF);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;}
+  .goods-hd .gh-i{font-size:26px;}
+  .goods-hd .gh-t{font-family:'Zen Maru Gothic';font-weight:800;font-size:14px;color:var(--mocha);}
+  .goods-hd .gh-s{font-size:10.5px;color:var(--mocha2);margin-top:2px;}
+  .prodgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  .prod{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);}
+  .prod .pp{height:126px;position:relative;background:var(--milk);}
+  .prod .pp img{width:100%;height:100%;object-fit:cover;}
+  .prod .tag{position:absolute;top:8px;left:8px;font-size:9px;font-weight:800;color:#fff;background:var(--pink);padding:3px 8px;border-radius:999px;}
+  .prod .tag.ltd{background:var(--gold);}
+  .prod .pi{padding:9px 11px 12px;}
+  .prod .pi .t{font-size:11px;color:var(--text);font-weight:700;line-height:1.4;height:31px;overflow:hidden;}
+  .prod .pi .pr{font-family:'Zen Maru Gothic';font-weight:900;font-size:14px;color:var(--mocha);margin-top:6px;}
+  .prod .pi .cart{margin-top:8px;background:var(--mocha);color:#fff;text-align:center;font-weight:800;font-size:10.5px;padding:8px;border-radius:10px;}
+
+  .subbox{background:linear-gradient(130deg,#5C3D2A,#8A6A4B);color:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow-lg);margin-top:16px;position:relative;overflow:hidden;}
+  .subbox::after{content:"⭐";position:absolute;right:6px;top:-6px;font-size:56px;opacity:.14;}
+  .subbox .sb-t{font-family:'Zen Maru Gothic';font-weight:900;font-size:15px;}
+  .subbox .sb-l{font-size:11px;opacity:.92;margin-top:9px;line-height:1.7;}
+  .subbox .sb-l .ck{color:var(--gold);}
+  .subbox .sb-b{margin-top:13px;background:#fff;color:var(--mocha);font-weight:900;font-size:12px;text-align:center;padding:11px;border-radius:12px;}
+
+  /* section lead text */
+  .lead{font-size:11.5px;color:var(--muted);line-height:1.7;margin:2px 2px 4px;}
+
+  /* album screen */
+  .alb-cover{position:relative;height:230px;border-radius:0 0 26px 26px;overflow:hidden;box-shadow:var(--shadow);}
+  .alb-cover img{width:100%;height:100%;object-fit:cover;}
+  .alb-cover .back{position:absolute;top:6px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:16px;box-shadow:var(--shadow);z-index:5;}
+  .alb-cover .grad{position:absolute;inset:0;background:linear-gradient(transparent 40%, rgba(48,32,22,.82));}
+  .alb-cover .ci{position:absolute;left:0;right:0;bottom:0;padding:0 18px 14px;color:#fff;}
+  .alb-cover .ci .t{font-family:'Zen Maru Gothic';font-weight:900;font-size:19px;}
+  .alb-cover .ci .c{font-size:11px;opacity:.9;margin-top:2px;}
+  .alb-cover .heart{position:absolute;top:12px;right:14px;background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;}
+  .alb-stats{display:flex;gap:9px;margin-top:14px;}
+  .alb-stats .s{flex:1;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:10px 6px;text-align:center;box-shadow:var(--shadow);}
+  .alb-stats .s .sv{font-family:'Zen Maru Gothic';font-weight:900;font-size:16px;color:var(--mocha);}
+  .alb-stats .s .sk{font-size:9px;color:var(--muted);font-weight:700;margin-top:2px;}
+  .folder-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;}
+  .folder-tabs::-webkit-scrollbar{height:0;}
+  .folder-tabs .ft{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:56px;}
+  .folder-tabs .ft .fp{width:52px;height:52px;border-radius:16px;overflow:hidden;border:2.5px solid transparent;box-shadow:var(--shadow);}
+  .folder-tabs .ft.on .fp{border-color:var(--pink);}
+  .folder-tabs .ft .fp img{width:100%;height:100%;object-fit:cover;}
+  .folder-tabs .ft .fn{font-size:9.5px;font-weight:700;color:var(--muted);}
+  .folder-tabs .ft.on .fn{color:var(--mocha);}
+  .folder-tabs .ft.add .fp{border:2px dashed var(--latte);display:grid;place-items:center;font-size:22px;color:var(--latte);background:var(--milk);}
+  .add-photo{display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(120deg,var(--pink),#D98079);color:#fff;font-family:'Zen Maru Gothic';font-weight:800;font-size:13px;padding:12px;border-radius:15px;box-shadow:0 6px 14px rgba(227,155,147,.4);margin-top:4px;}
+  .albgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:12px;}
+  .albphoto{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+  .albphoto img{width:100%;height:100%;object-fit:cover;}
+  .albphoto .tg{position:absolute;top:5px;left:5px;font-size:8px;font-weight:800;color:#fff;padding:2px 6px;border-radius:999px;}
+  .albphoto .tg.off{background:var(--pink);}
+  .albphoto .tg.my{background:rgba(60,45,35,.72);}
+  .albphoto .dt{position:absolute;left:0;right:0;bottom:0;font-size:8px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));padding:8px 5px 3px;text-align:center;}
+  .cheki{display:flex;gap:11px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px;box-shadow:var(--shadow);margin-top:13px;}
+  .cheki .ck-ph{width:58px;height:70px;background:#fff;border:1px solid var(--line);padding:4px 4px 12px;box-shadow:var(--shadow);flex:none;transform:rotate(-4deg);}
+  .cheki .ck-ph img{width:100%;height:44px;object-fit:cover;}
+  .cheki .ck-t{font-family:'Zen Maru Gothic';font-weight:800;font-size:12.5px;color:var(--mocha);}
+  .cheki .ck-s{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5;}
+  .cheki .ck-b{margin-top:7px;font-size:10px;font-weight:800;color:#fff;background:var(--mocha);display:inline-block;padding:5px 11px;border-radius:999px;}
+
+  /* adoption screen */
+  .adopt-hero{background:linear-gradient(130deg,#7FA98A,#5E8A6B);color:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+  .adopt-hero::after{content:"🏠";position:absolute;right:2px;top:-8px;font-size:60px;opacity:.16;}
+  .adopt-hero .at{font-family:'Zen Maru Gothic';font-weight:900;font-size:18px;}
+  .adopt-hero .as{font-size:11.5px;opacity:.95;margin-top:8px;line-height:1.7;}
+  .adopt-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);margin-top:13px;}
+  .adopt-card .ap{position:relative;height:186px;}
+  .adopt-card .ap img{width:100%;height:100%;object-fit:cover;}
+  .adopt-card .ap .rec{position:absolute;top:11px;left:11px;background:var(--green);color:#fff;font-weight:800;font-size:10.5px;padding:5px 12px;border-radius:999px;}
+  .adopt-card .ap .cheer{position:absolute;top:10px;right:11px;background:rgba(255,255,255,.92);color:var(--pink);font-weight:800;font-size:10.5px;padding:6px 11px;border-radius:999px;box-shadow:var(--shadow);}
+  .adopt-card .ap .nm{position:absolute;left:0;right:0;bottom:0;padding:26px 15px 12px;color:#fff;background:linear-gradient(transparent,rgba(48,32,22,.8));}
+  .adopt-card .ap .nm .n{font-family:'Zen Maru Gothic';font-weight:900;font-size:20px;}
+  .adopt-card .ap .nm .a{font-size:11px;opacity:.92;margin-top:2px;}
+  .adopt-card .ai{padding:13px 15px 15px;}
+  .adopt-card .ai .tr{font-size:12px;color:var(--text);line-height:1.7;}
+  .adopt-card .ai .cond{background:var(--milk);border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:10px;}
+  .adopt-card .ai .cond .ck{font-size:9.5px;color:var(--muted);font-weight:800;}
+  .adopt-card .ai .cond .cv{font-size:11px;color:var(--mocha);font-weight:600;margin-top:3px;line-height:1.6;}
+  .adopt-card .ai .btns{display:flex;gap:8px;margin-top:12px;}
+  .adopt-card .ai .btns .b1{flex:1;background:var(--green);color:#fff;font-family:'Zen Maru Gothic';font-weight:800;font-size:12px;text-align:center;padding:11px;border-radius:12px;}
+  .adopt-card .ai .btns .b2{flex:none;background:var(--pink-soft);color:var(--pink);font-weight:800;font-size:12px;padding:11px 15px;border-radius:12px;}
+  .stepflow{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
+  .stepflow .stp{flex:1;text-align:center;}
+  .stepflow .stp .si{width:38px;height:38px;border-radius:50%;background:var(--milk);border:2px solid var(--latte-soft);display:grid;place-items:center;font-size:17px;margin:0 auto 5px;}
+  .stepflow .stp .st{font-size:9.5px;font-weight:700;color:var(--mocha);}
+  .stepflow .ar{color:var(--latte);font-size:13px;padding-bottom:16px;}
+  .grad-report{display:flex;gap:10px;overflow-x:auto;padding:2px 0 4px;}
+  .grad-report::-webkit-scrollbar{height:0;}
+  .grad-report .gr{flex:none;width:118px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);}
+  .grad-report .gr .grp{height:88px;position:relative;}
+  .grad-report .gr .grp img{width:100%;height:100%;object-fit:cover;}
+  .grad-report .gr .grp .h{position:absolute;top:6px;right:6px;font-size:12px;}
+  .grad-report .gr .grt{padding:7px 9px 9px;}
+  .grad-report .gr .grt .n{font-size:11px;font-weight:800;color:var(--mocha);}
+  .grad-report .gr .grt .s{font-size:9px;color:var(--muted);margin-top:2px;}
+
+  /* 今日の一枚 (login bonus) */
+  .daily-hero{text-align:center;padding:8px 0 2px;}
+  .daily-hero .dt{font-family:'Zen Maru Gothic';font-weight:900;font-size:17px;color:var(--mocha);}
+  .daily-hero .ds{font-size:11px;color:var(--muted);margin-top:4px;}
+  .daily-card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);margin-top:12px;position:relative;}
+  .daily-card .dp{position:relative;height:300px;}
+  .daily-card .dp img{width:100%;height:100%;object-fit:cover;}
+  .daily-card .dp .tag{position:absolute;top:13px;left:13px;background:var(--gold);color:#fff;font-family:'Zen Maru Gothic';font-weight:800;font-size:11px;padding:6px 13px;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.15);}
+  .daily-card .dp .conf{position:absolute;top:10px;right:14px;font-size:20px;}
+  .daily-card .dp .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(48,32,22,.82));}
+  .daily-card .dp .cap .n{font-family:'Zen Maru Gothic';font-weight:900;font-size:19px;}
+  .daily-card .dp .cap .msg{font-size:12px;margin-top:5px;opacity:.95;line-height:1.5;}
+  .daily-card .df{padding:14px 15px 16px;}
+  .streak{display:flex;justify-content:center;gap:6px;margin-bottom:13px;}
+  .streak .sd{width:30px;height:30px;border-radius:9px;background:var(--milk);display:grid;place-items:center;font-size:13px;color:var(--latte);border:1px solid var(--line);}
+  .streak .sd.on{background:var(--pink-soft);color:var(--pink);border-color:var(--pink);}
+  .streak .sd.today{background:var(--gold);color:#fff;border-color:var(--gold);}
+  .daily-card .db{display:flex;gap:9px;}
+  .daily-card .db .b1{flex:1;background:var(--mocha);color:#fff;font-family:'Zen Maru Gothic';font-weight:800;font-size:12.5px;text-align:center;padding:12px;border-radius:13px;}
+  .daily-card .db .b2{flex:none;background:var(--pink-soft);color:var(--pink);font-weight:800;font-size:12.5px;padding:12px 15px;border-radius:13px;}
+  .daily-note{text-align:center;font-size:11px;color:var(--muted);margin-top:14px;line-height:1.7;}
+
+  /* 記念日・バースデー */
+  .bday-hero{background:linear-gradient(135deg,#E39B93,#EBB86B);border-radius:24px;padding:20px 18px;color:#fff;text-align:center;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;}
+  .bday-hero .em{position:absolute;font-size:22px;opacity:.5;}
+  .bday-hero .ph{width:96px;height:96px;border-radius:50%;overflow:hidden;border:4px solid #fff;margin:4px auto 10px;box-shadow:0 6px 16px rgba(0,0,0,.15);position:relative;z-index:2;}
+  .bday-hero .ph img{width:100%;height:100%;object-fit:cover;}
+  .bday-hero .bt{font-family:'Zen Maru Gothic';font-weight:900;font-size:19px;position:relative;z-index:2;}
+  .bday-hero .bs{font-size:11.5px;opacity:.95;margin-top:6px;position:relative;z-index:2;}
+  .bday-ticket{display:flex;align-items:center;gap:11px;background:var(--card);border:1px dashed var(--gold);border-radius:16px;padding:12px;box-shadow:var(--shadow);margin-top:12px;}
+  .bday-ticket .bi{width:44px;height:44px;border-radius:13px;background:#FBEFD6;display:grid;place-items:center;font-size:22px;flex:none;}
+  .bday-ticket .bt2{font-family:'Zen Maru Gothic';font-weight:800;font-size:13px;color:var(--mocha);}
+  .bday-ticket .bs2{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .bday-ticket .use{margin-left:auto;background:var(--gold);color:#fff;font-weight:800;font-size:11px;padding:9px 13px;border-radius:999px;flex:none;}
+  .anniv-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px 13px;box-shadow:var(--shadow);margin-top:10px;}
+  .anniv-item .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;}
+  .anniv-item .at{font-family:'Zen Maru Gothic';font-weight:700;font-size:13px;color:var(--mocha);}
+  .anniv-item .ad{font-size:10.5px;color:var(--muted);margin-top:2px;}
+  .anniv-item .abadge{margin-left:auto;font-size:10px;font-weight:800;padding:5px 10px;border-radius:999px;flex:none;}
+  .anniv-item .abadge.soon{background:var(--pink-soft);color:var(--pink);}
+  .anniv-item .abadge.done{background:var(--milk);color:var(--muted);}
+
+  /* 猫あつめ図鑑 */
+  .zukan-head{background:linear-gradient(120deg,#8A6A4B,#B7936A);border-radius:20px;padding:16px;color:#fff;box-shadow:var(--shadow);}
+  .zukan-head .zt{font-family:'Zen Maru Gothic';font-weight:900;font-size:16px;}
+  .zukan-head .zbar{height:9px;border-radius:999px;background:rgba(255,255,255,.28);margin-top:11px;overflow:hidden;}
+  .zukan-head .zbar i{display:block;height:100%;background:linear-gradient(90deg,#F5D9D3,var(--gold));border-radius:999px;}
+  .zukan-head .zn{font-size:11px;margin-top:8px;opacity:.95;display:flex;justify-content:space-between;}
+  .zukan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;}
+  .zcell{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow);}
+  .zcell .zp{height:92px;position:relative;background:var(--milk);}
+  .zcell .zp img{width:100%;height:100%;object-fit:cover;}
+  .zcell .zi{padding:6px 4px 8px;text-align:center;}
+  .zcell .zi .n{font-size:10.5px;font-weight:700;color:var(--mocha);}
+  .zcell .zi .s{font-size:8.5px;color:var(--muted);margin-top:1px;}
+  .zcell.locked .zp img{filter:brightness(0) opacity(.28);}
+  .zcell.locked .zp::after{content:"？";position:absolute;inset:0;display:grid;place-items:center;font-family:'Zen Maru Gothic';font-weight:900;font-size:26px;color:var(--latte);}
+  .zcell.locked .zi .n{color:var(--latte);}
+  .zcell .new{position:absolute;top:5px;right:5px;background:var(--pink);color:#fff;font-size:8px;font-weight:800;padding:2px 6px;border-radius:999px;}
+
+  /* ---------- bottom tab ---------- */
+  .tabbar{position:absolute;left:0;right:0;bottom:0;height:64px;background:rgba(251,246,238,.94);
+    backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;z-index:35;padding-bottom:4px;}
+  .tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:9.5px;font-weight:700;cursor:pointer;}
+  .tabbar .tab .ti{font-size:19px;line-height:1;filter:grayscale(.3);opacity:.55;}
+  .tabbar .tab.on{color:var(--mocha);}
+  .tabbar .tab.on .ti{filter:none;opacity:1;transform:translateY(-1px);}
+
+  .screen-page{display:none;}
+  .screen-page.show{display:block;}
+
+  .footer-note{margin-top:34px;text-align:center;color:#7B6551;font-size:12px;max-width:760px;line-height:1.8;}
+  .footer-note b{color:var(--mocha);}
+  @media(max-width:720px){ .intro h1{font-size:21px;} .phone{transform:scale(.96);} }
+</style>
+</head>
+<body>
+
+  <div class="intro">
+    <div class="kicker">CAT CAFE MOCHA — OFFICIAL APP CONCEPT</div>
+    <h1>推し猫でつながる、MOCHA公式アプリ</h1>
+    <p>行った日も、行かない日も、猫と。— 出勤猫・推し猫通知・毎月フォト・スタンプ・総選挙・グッズを1つに。<br>※ロゴ・猫写真はMOCHA公式サイトからの引用（提案用モック）。購入・投票はデモ動作です。</p>
+    <div class="tag">🐾 実在の新入生猫14匹の写真でモック化</div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="footer-note">
+    <b>6画面フルモック</b>：① ホーム ② 今日の出勤猫 ③ 推し猫プロフィール ④ スタンプ＆会員証 ⑤ 推し猫総選挙 ⑥ グッズEC<br>
+    タブをタップすると画面が切り替わります。各スマホは独立して操作できます。
+  </div>
+
+<script>
+/* ---------- real MOCHA cats (from official newcats page) ---------- */
+const CATS = [
+  {id:510,name:"はちみつ",sex:"おとこのこ",breed:"ミヌエット",shop:"名古屋栄店",birth:"2月14日",toy:"けりぐるみ",charm:"あまえんぼう",work:true},
+  {id:503,name:"れおん",sex:"おとこのこ",breed:"ペルシャ",shop:"イオンレイクタウン店",birth:"3月3日",toy:"猫じゃらし",charm:"どうどうと王様",work:true},
+  {id:507,name:"心見",sex:"おんなのこ",breed:"ブリティッシュSH",shop:"心斎橋店",birth:"5月20日",toy:"ボール",charm:"クールびじん",work:true},
+  {id:519,name:"こまり",sex:"おんなのこ",breed:"マンチカン",shop:"イオンモール岡山店",birth:"6月1日",toy:"トンネル",charm:"のんびりや",work:false},
+  {id:505,name:"むぎ",sex:"おとこのこ",breed:"メインクーン",shop:"イオンモール羽生店",birth:"1月9日",toy:"だんボール",charm:"おおらか",work:true},
+  {id:506,name:"ニア",sex:"おんなのこ",breed:"アビシニアン",shop:"イオンレイクタウン店",birth:"7月7日",toy:"じゃらし",charm:"すばしっこい",work:true},
+  {id:508,name:"スフレ",sex:"おんなのこ",breed:"マンチカン",shop:"心斎橋店",birth:"4月12日",toy:"ふわボール",charm:"ちょこん座り",work:true},
+  {id:511,name:"ほいっぷ",sex:"おんなのこ",breed:"ミヌエット",shop:"京都河原町店",birth:"8月8日",toy:"けりぐるみ",charm:"あまえたがり",work:false},
+  {id:512,name:"くりーむ",sex:"おんなのこ",breed:"ミヌエット",shop:"京都河原町店",birth:"8月8日",toy:"ねずみ",charm:"やんちゃ",work:true},
+  {id:514,name:"みずあめ",sex:"おんなのこ",breed:"スコティッシュ",shop:"イオンモール神戸北店",birth:"9月2日",toy:"羽根じゃらし",charm:"人なつっこい",work:true},
+  {id:513,name:"こつぶ",sex:"おんなのこ",breed:"スコティッシュ",shop:"イオンモール太田店",birth:"10月10日",toy:"ボール",charm:"まんまるおめめ",work:false},
+  {id:515,name:"いくら",sex:"おんなのこ",breed:"ラパーマ",shop:"秋葉原店",birth:"11月11日",toy:"じゃらし",charm:"くるくる毛なみ",work:true},
+  {id:516,name:"とるて",sex:"おとこのこ",breed:"ペルシャ",shop:"新宿店",birth:"12月24日",toy:"クッション",charm:"おっとり",work:true},
+  {id:502,name:"みつくに",sex:"おとこのこ",breed:"ノルウェージャン",shop:"水戸内原店",birth:"3月20日",toy:"キャットタワー",charm:"げんき",work:true},
+];
+const P = id => `assets/cats/cat_${id}.jpg`;
+const byId = id => CATS.find(c=>c.id===id);
+
+/* ---------- shared partials ---------- */
+const statusbar = `<div class="statusbar"><div>9:41</div><div class="dots"><span>📶</span><span>🔋</span><div class="bat"></div></div></div>`;
+const appbar = `<div class="appbar"><img class="logo" src="assets/logo-mocha_header.svg" alt="MOCHA"><div class="bell">🔔</div></div>`;
+const qr = `<div class="qr"><svg viewBox="0 0 100 100">${qrPattern()}</svg></div>`;
+function qrPattern(){
+  // deterministic pseudo-qr
+  let s='<rect width="100" height="100" fill="#fff"/>';
+  const cells=[[0,0],[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,0],[1,6],[2,0],[2,2],[2,3],[2,4],[2,6],[3,0],[3,2],[3,3],[3,4],[3,6],[4,0],[4,2],[4,3],[4,4],[4,6],[5,0],[5,6],[6,0],[6,1],[6,2],[6,3],[6,4],[6,5],[6,6]];
+  cells.forEach(([r,c])=>{s+=`<rect x="${c*12+2}" y="${r*12+2}" width="11" height="11" fill="#5C3D2A"/>`;});
+  // scatter data
+  for(let i=0;i<70;i++){const r=(i*7+3)%8+ (i%3), c=(i*5+2)%8; if(r>6){s+=`<rect x="${(c)*12+2}" y="${(r+1)*8}" width="9" height="9" fill="#5C3D2A"/>`;}}
+  s+=`<rect x="2" y="2" width="35" height="35" fill="none" stroke="#5C3D2A" stroke-width="4"/><rect x="63" y="2" width="35" height="35" fill="none" stroke="#5C3D2A" stroke-width="4"/><rect x="2" y="63" width="35" height="35" fill="none" stroke="#5C3D2A" stroke-width="4"/>`;
+  return s;
+}
+
+/* ---------- screen builders ---------- */
+function screenHome(){
+  const oshi = byId(510);
+  const todays = CATS.filter(c=>c.work).slice(0,8);
+  return `${statusbar}${appbar}
+  <section class="pad">
+    <div class="h-row" style="margin-top:4px"><h2>🐾 あなたの推し猫</h2><a>すべて ›</a></div>
+    <div class="oshi-hero">
+      <img src="${P(oshi.id)}" alt="${oshi.name}">
+      <div class="ribbon">MY推し ♡</div>
+      <div class="status">🟢 今日 出勤中</div>
+      <div class="cap">
+        <div class="n">${oshi.name}</div>
+        <div class="sub">${oshi.breed}・${oshi.shop}</div>
+        <div class="msg">きょうは元気に出勤してるよ！会いにきてね🐈 - ${oshi.name}より</div>
+      </div>
+    </div>
+
+    <div class="banner adopt-b" data-goto="daily" style="background:linear-gradient(120deg,var(--gold),#B37F2C);margin-top:14px">
+      <div class="b-ico">🎁</div>
+      <div><div class="b-t">今日の一枚が届いています</div><div class="b-s">連続ログイン6日・あと1日でおやつ券🐟</div></div>
+      <div class="b-go" style="color:#B37F2C">ひらく</div>
+    </div>
+
+    <div class="h-row"><h2>🎂 今日の記念日</h2><a data-goto="anniv">記念日一覧 ›</a></div>
+    <div class="bday-hero" data-goto="anniv" style="padding:15px">
+      <span class="em" style="left:12px;top:10px">🎈</span><span class="em" style="right:16px;bottom:10px">🎉</span>
+      <div style="display:flex;align-items:center;gap:13px;text-align:left">
+        <div class="ph" style="width:58px;height:58px;margin:0"><img src="${P(510)}"></div>
+        <div><div class="bt" style="font-size:15px">はちみつ、2さいのお誕生日！🎂</div>
+        <div class="bs">タップしてお祝い＋バースデー特典をGET</div></div>
+      </div>
+    </div>
+
+    <div class="h-row"><h2>📣 開催中</h2></div>
+    <div class="banner" data-goto="election">
+      <div class="b-ico">🗳</div>
+      <div><div class="b-t">第1回 MOCHA 推し猫総選挙</div><div class="b-s">あなたの1票で表紙が決まる！投票受付中</div></div>
+      <div class="b-go">投票する</div>
+    </div>
+
+    <div class="h-row"><h2>今日の出勤猫</h2><a data-goto="today">店舗を選ぶ ›</a></div>
+    <div class="catrow">
+      ${todays.map(c=>`<div class="mini" ${c.id===510?'data-goto="oshi"':''}>
+        <div class="ph"><span class="badge">出勤中</span><span class="heart">${c.id===510?'❤️':'🤍'}</span><img src="${P(c.id)}"></div>
+        <div class="nm">${c.name}</div><div class="br">${c.shop}</div>
+      </div>`).join('')}
+    </div>
+
+    <div class="h-row"><h2>メニュー</h2></div>
+    <div class="quick">
+      <div class="q" data-goto="stamp"><div class="qi" style="background:var(--pink-soft)">🎫</div><div class="qt">スタンプ</div></div>
+      <div class="q" data-goto="album"><div class="qi" style="background:#F5D9D3">📷</div><div class="qt">アルバム</div></div>
+      <div class="q" data-goto="zukan"><div class="qi" style="background:#E7D8C2">📖</div><div class="qt">図鑑</div></div>
+      <div class="q" data-goto="anniv"><div class="qi" style="background:#FBEFD6">🎂</div><div class="qt">記念日</div></div>
+      <div class="q" data-goto="goods"><div class="qi" style="background:var(--latte-soft)">🛍</div><div class="qt">グッズ</div></div>
+      <div class="q" data-goto="election"><div class="qi" style="background:#F0E2C4">🗳</div><div class="qt">総選挙</div></div>
+      <div class="q" data-goto="adopt"><div class="qi" style="background:#D9E8DE">🏠</div><div class="qt">里親</div></div>
+      <div class="q" data-goto="daily"><div class="qi" style="background:#F0E2C4">🎁</div><div class="qt">今日の一枚</div></div>
+    </div>
+
+    <div class="h-row"><h2>💌 今月の推し猫フォト</h2></div>
+    <div class="photo-month" data-goto="oshi">
+      <div class="pm-ph"><img src="${P(510)}"></div>
+      <div><div class="pm-t">8月の${oshi.name}カードが届きました</div>
+      <div class="pm-s">毎月、推し猫の限定フォトがアプリに届く。<br>集めてMy猫アルバムに♡</div>
+      <div class="pm-b">受け取る →</div></div>
+    </div>
+
+    <div class="h-row"><h2>🏠 里親お迎え募集</h2><a data-goto="adopt">すべて ›</a></div>
+    <div class="banner adopt-b" data-goto="adopt" style="background:linear-gradient(120deg,#7FA98A,#5E8A6B)">
+      <div class="b-ico">🏠</div>
+      <div><div class="b-t">あの子に、あたたかいおうちを</div><div class="b-s">MOCHA卒業猫の家族を募集中・3匹</div></div>
+      <div class="b-go" style="color:#5E8A6B">見てみる</div>
+    </div>
+  </section>`;
+}
+
+function screenToday(){
+  const shops = ["名古屋栄店","心斎橋店","京都河原町店","秋葉原店","新宿店"];
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:17px">📅 今日の出勤猫</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="lead">会いたい子が今日いるか、ひと目でわかる。<br>お休みの子はやさしくグレー表示に。</div>
+    <div class="storebar">
+      <div class="chip on">名古屋栄店 ▾</div>
+      ${shops.slice(1).map(s=>`<div class="chip">${s}</div>`).join('')}
+    </div>
+    <div style="font-size:11px;color:var(--muted);font-weight:700;margin:0 2px 10px">8/13(水) ・ 本日の出勤 <b style="color:var(--green)">10匹</b> ／ お休み 3匹</div>
+    <div class="grid2">
+      ${CATS.map(c=>`<div class="gcard" ${c.id===510?'data-goto="oshi"':''}>
+        <div class="gp">
+          <span class="st ${c.work?'':'off'}">${c.work?'🟢 出勤中':'💤 お休み'}</span>
+          <span class="hh">${c.id===510?'❤️':'🤍'}</span>
+          <img src="${P(c.id)}" style="${c.work?'':'filter:grayscale(.55) opacity(.8)'}">
+        </div>
+        <div class="gi"><div class="n">${c.name}</div><div class="b">${c.breed}</div>
+        <div class="time">${c.work?'11:00 - 19:00':'次回 8/15(金)'}</div></div>
+      </div>`).join('')}
+    </div>
+  </section>`;
+}
+
+function screenOshi(){
+  const c = byId(510);
+  const cal = [];
+  const dows=["日","月","火","水","木","金","土"];
+  const workdays=[13,15,16,18,20,22,23,26,27,29];
+  for(let d=1;d<=28;d++){cal.push(d);}
+  return `${statusbar}
+  <div class="scroll-inner">
+  <div class="prof-hero">
+    <div class="back" data-goto="home">‹</div>
+    <img src="${P(c.id)}">
+    <div class="grad"></div>
+    <div class="info">
+      <div class="n">${c.name}</div>
+      <div class="meta"><span>${c.sex==='おんなのこ'?'♀':'♂'} ${c.sex}</span><span>${c.breed}</span><span>📍${c.shop}</span></div>
+    </div>
+    <div class="followbtn">❤️ フォロー中</div>
+  </div>
+  <section class="pad">
+    <div class="pcard">
+      <h3>🐱 プロフィール</h3>
+      <div class="prof-attr">
+        <div class="a"><div class="k">お誕生日</div><div class="v">${c.birth}</div></div>
+        <div class="a"><div class="k">せいかく</div><div class="v">${c.charm}</div></div>
+        <div class="a"><div class="k">好きなおもちゃ</div><div class="v">${c.toy}</div></div>
+        <div class="a"><div class="k">デビュー</div><div class="v">2026/07/21</div></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <h3>📅 ${c.name}の出勤カレンダー（8月）</h3>
+      <div class="cal">${dows.map(d=>`<div class="dow">${d}</div>`).join('')}
+        ${'<div></div>'.repeat(3)}
+        ${cal.map(d=>`<div class="d ${workdays.includes(d)?'work':''} ${d===13?'today':''}">${d}</div>`).join('')}
+      </div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:10px;text-align:center">🐾=出勤日 ／ 出勤したらプッシュでお知らせ</div>
+    </div>
+
+    <div class="pcard">
+      <h3>💌 今月のフォトカード</h3>
+      <div class="photo-month" data-goto="album">
+        <div class="pm-ph"><img src="${P(c.id)}"></div>
+        <div><div class="pm-t">2026年8月 ${c.name}</div>
+        <div class="pm-s">推し猫だけの限定ショット。<br>毎月1枚、アルバムに増えていきます。</div>
+        <div class="pm-b">アルバムを開く →</div></div>
+      </div>
+    </div>
+  </section>
+  </div>`;
+}
+
+function screenStamp(){
+  const stamps=[1,1,1,1,1,1,1,0,0,0]; // 7 filled
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:17px">🎫 会員証・スタンプ</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="memcard">
+      <div class="mc-top"><div class="rank">🥈 シルバー会員</div></div>
+      <div class="mc-name">こりきさん</div>
+      <div class="mc-id">MOCHA ID ・ 4821 0093 ・ 全店共通</div>
+      ${qr}
+      <div style="font-size:10.5px;opacity:.85;margin-top:10px">来店時にこのQRを提示 →<br>自動でスタンプ＆履歴に記録</div>
+    </div>
+
+    <div class="stampcard">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:'Zen Maru Gothic';font-weight:800;font-size:14px;color:var(--mocha)">来店スタンプカード</div>
+        <div style="font-size:11px;font-weight:800;color:var(--pink)">7 / 10</div>
+      </div>
+      <div class="stampgrid">
+        ${stamps.map((s,i)=>`<div class="s ${s?'on':''} ${i===9?'reward':''}">${i===9?'🎁':(s?'🐾':i+1)}</div>`).join('')}
+      </div>
+      <div class="stamp-note">あと<b> 3回 </b>の来店で <b>猫用おやつ1回無料</b> 🐟</div>
+    </div>
+
+    <div class="h-row"><h2>🎟 使えるクーポン</h2></div>
+    <div class="coupon">
+      <div class="cl"><div class="big">10分<br>無料</div></div>
+      <div class="cr"><div class="t">平日 延長10分 無料券</div><div class="s">平日15時までの入店で利用OK</div><div class="exp">有効期限 8/31まで</div></div>
+      <div class="use">使う</div>
+    </div>
+    <div class="coupon">
+      <div class="cl" style="background:linear-gradient(160deg,var(--gold),#B37F2C)"><div class="big">お誕<br>生日</div></div>
+      <div class="cr"><div class="t">お誕生月 ドリンク＆おやつ特典</div><div class="s">誕生月にご来店の方へ</div><div class="exp">今月ご利用いただけます</div></div>
+      <div class="use">使う</div>
+    </div>
+    <div class="coupon">
+      <div class="cl" style="background:linear-gradient(160deg,#7FA98A,#5E8A6B)"><div class="big">雨の日<br>割</div></div>
+      <div class="cr"><div class="t">雨の日 最大料金 10%OFF</div><div class="s">雨予報の日に自動で届きます☔</div><div class="exp">本日利用可能</div></div>
+      <div class="use">使う</div>
+    </div>
+  </section>`;
+}
+
+function screenElection(){
+  const rank=[byId(510),byId(507),byId(503),byId(508),byId(514),byId(516),byId(515),byId(506)];
+  const votes=[3820,3410,2980,2110,1870,1540,1320,1180];
+  const max=votes[0];
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:17px">🗳 推し猫総選挙</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="elect-hero">
+      <div class="et">第1回 MOCHA 推し猫総選挙</div>
+      <div class="es">1位はアプリ表紙＆店頭ポスターに！毎日1票投票できます</div>
+      <div class="timer">⏳ 締切まで あと 3日 12:44:08</div>
+    </div>
+    <div class="podium">
+      <div class="pod p2"><div class="pph"><img src="${P(rank[1].id)}"></div><div class="rk">2</div><div class="pn">${rank[1].name}</div><div class="pv">${votes[1].toLocaleString()}票</div></div>
+      <div class="pod p1"><div class="crown">👑</div><div class="pph"><img src="${P(rank[0].id)}"></div><div class="rk">1</div><div class="pn">${rank[0].name}</div><div class="pv">${votes[0].toLocaleString()}票</div></div>
+      <div class="pod p3"><div class="pph"><img src="${P(rank[2].id)}"></div><div class="rk">3</div><div class="pn">${rank[2].name}</div><div class="pv">${votes[2].toLocaleString()}票</div></div>
+    </div>
+    <div class="lead" style="text-align:center">🎁 投票した人にも抽選で「推し猫アクリルスタンド」が当たる</div>
+    ${rank.map((c,i)=>`<div class="voterow">
+      <div class="vr">${i+1}</div>
+      <div class="va"><img src="${P(c.id)}"></div>
+      <div class="vi"><div class="n">${c.name} <span style="font-weight:400;color:var(--muted);font-size:10px">/ ${c.shop}</span></div>
+      <div class="bar"><i style="width:${Math.round(votes[i]/max*100)}%"></i></div></div>
+      <div class="vote">＋1票</div>
+    </div>`).join('')}
+  </section>`;
+}
+
+function screenGoods(){
+  const prods=[
+    {id:510,t:"はちみつ アクリルスタンド",pr:"¥1,320",tag:"NEW"},
+    {id:507,t:"心見 ぷっくり缶バッジ",pr:"¥550",tag:""},
+    {id:503,t:"れおん ドアップ猫缶ミラー",pr:"¥880",tag:"人気"},
+    {id:514,t:"みずあめ ポストカード3枚組",pr:"¥660",tag:""},
+    {id:508,t:"MOCHA オリジナルトート",pr:"¥2,200",tag:"限定",ltd:true},
+    {id:516,t:"とるて もちもちぬいぐるみ",pr:"¥3,300",tag:""},
+  ];
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:17px">🛍 MOCHA グッズ</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="goods-hd">
+      <div class="gh-i">🎁</div>
+      <div><div class="gh-t">推し猫グッズ、アプリで買える</div><div class="gh-s">会員は送料無料＆ポイント2倍</div></div>
+    </div>
+    <div class="h-row"><h2>推し猫の新着</h2><a>すべて ›</a></div>
+    <div class="prodgrid">
+      ${prods.map(p=>`<div class="prod">
+        <div class="pp">${p.tag?`<span class="tag ${p.ltd?'ltd':''}">${p.tag}</span>`:''}<img src="${P(p.id)}"></div>
+        <div class="pi"><div class="t">${p.t}</div><div class="pr">${p.pr}</div><div class="cart">🛒 カートに入れる</div></div>
+      </div>`).join('')}
+    </div>
+
+    <div class="subbox">
+      <div class="sb-t">⭐ MOCHA ファンクラブ（月額）</div>
+      <div class="sb-l">
+        <span class="ck">✓</span> 毎月の推し猫フォトが 5枚に増量<br>
+        <span class="ck">✓</span> 限定ライブ配信（おひるねLIVE）<br>
+        <span class="ck">✓</span> グッズ・イベント 先行予約<br>
+        <span class="ck">✓</span> アプリ内の広告なし
+      </div>
+      <div class="sb-b">月額 ¥480 で入会する</div>
+    </div>
+  </section>`;
+}
+
+function screenAlbum(){
+  const folders=[byId(510),byId(507),byId(514),byId(503)];
+  const sel=byId(510);
+  const photos=[
+    {tg:'off',lb:'公式',dt:'2026.08 マンスリー',pos:'50% 28%',f:''},
+    {tg:'my',lb:'MY',dt:'08/13 なでなで中',pos:'50% 45%',f:'saturate(1.12)'},
+    {tg:'my',lb:'MY',dt:'08/13 あくび',pos:'42% 38%',f:'contrast(1.06)'},
+    {tg:'off',lb:'公式',dt:'2026.07 マンスリー',pos:'60% 33%',f:'sepia(.12)'},
+    {tg:'my',lb:'MY',dt:'07/21 はじめまして',pos:'55% 52%',f:'brightness(1.06)'},
+    {tg:'my',lb:'MY',dt:'07/21 ごろん',pos:'45% 30%',f:''},
+    {tg:'my',lb:'MY',dt:'07/21 おてて',pos:'38% 48%',f:'saturate(1.05)'},
+    {tg:'off',lb:'公式',dt:'デビュー記念',pos:'52% 40%',f:'contrast(1.04)'},
+    {tg:'my',lb:'MY',dt:'07/21 まんぞく顔',pos:'50% 36%',f:'brightness(1.03)'},
+  ];
+  return `${statusbar}
+  <div class="alb-cover">
+    <div class="back" data-goto="home">‹</div>
+    <img src="${P(sel.id)}" style="object-position:50% 30%">
+    <div class="grad"></div>
+    <div class="heart">♡ 推しアルバム</div>
+    <div class="ci"><div class="t">はちみつ との思い出</div><div class="c">${sel.breed}・${sel.shop}</div></div>
+  </div>
+  <section class="pad">
+    <div class="alb-stats">
+      <div class="s"><div class="sv">24<span style="font-size:10px">枚</span></div><div class="sk">アルバム写真</div></div>
+      <div class="s"><div class="sv">8<span style="font-size:10px">回</span></div><div class="sk">会えた回数</div></div>
+      <div class="s"><div class="sv">7/21</div><div class="sk">初めて会った日</div></div>
+    </div>
+
+    <div class="h-row"><h2>📁 推しフォルダ</h2><a>編集 ›</a></div>
+    <div class="folder-tabs">
+      ${folders.map((c,i)=>`<div class="ft ${i===0?'on':''}"><div class="fp"><img src="${P(c.id)}"></div><div class="fn">${c.name}</div></div>`).join('')}
+      <div class="ft add"><div class="fp">＋</div><div class="fn" style="color:var(--latte)">つくる</div></div>
+    </div>
+
+    <div class="add-photo">📷 来店の写真を追加する</div>
+
+    <div class="h-row"><h2>はちみつ の写真</h2><a>公式 / MY ▾</a></div>
+    <div class="albgrid">
+      ${photos.map(p=>`<div class="albphoto">
+        <span class="tg ${p.tg}">${p.lb}</span>
+        <img src="${P(sel.id)}" style="object-position:${p.pos};filter:${p.f||'none'}">
+        <div class="dt">${p.dt}</div>
+      </div>`).join('')}
+    </div>
+
+    <div class="cheki">
+      <div class="ck-ph"><img src="${P(sel.id)}" style="object-position:50% 40%"></div>
+      <div><div class="ck-t">チェキ風フレームで保存</div>
+      <div class="ck-s">日付＆MOCHAロゴ入りの1枚に。<br>そのままSNSでシェアできます。</div>
+      <div class="ck-b">フレームを選ぶ →</div></div>
+    </div>
+  </section>`;
+}
+
+function screenAdopt(){
+  const cats=[
+    {id:513,name:"こつぶ",age:"2さい・女の子",breed:"スコティッシュフォールド",tr:"ひざの上が大すき。のんびりマイペースで、静かなおうちが似合う女の子です。",cond:"完全室内飼い／先住猫がいる場合は相性面談",cheer:"142"},
+    {id:503,name:"れおん",age:"3さい・男の子",breed:"ペルシャ",tr:"どうどうとした王様タイプ。ブラッシングが大すきで、なでられ上手。",cond:"毛のお手入れができる方／たてのお留守番OKな環境",cheer:"98"},
+    {id:502,name:"みつくに",age:"2さい・男の子",breed:"ノルウェージャンフォレスト",tr:"あそび大すきで元気いっぱい。おもちゃを追いかける姿がキュート。",cond:"上下運動できるスペース／多頭飼い歓迎",cheer:"75"},
+  ];
+  const grads=[
+    {id:508,name:"スフレ",s:"2025.11 お迎え🏡"},
+    {id:511,name:"ほいっぷ",s:"2025.09 お迎え🏡"},
+    {id:515,name:"いくら",s:"2025.08 お迎え🏡"},
+    {id:512,name:"くりーむ",s:"2025.06 お迎え🏡"},
+  ];
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:16px">🏠 里親お迎え募集</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="adopt-hero">
+      <div class="at">MOCHAを卒業する子に、<br>あたたかいおうちを。</div>
+      <div class="as">お店で人気だったあの子が、家族を探しています。<br>お迎えのご相談は、まずアプリから気軽に。</div>
+    </div>
+
+    <div class="h-row"><h2>🐾 いま募集中の子</h2><a>条件で絞る ›</a></div>
+    ${cats.map(c=>`<div class="adopt-card">
+      <div class="ap">
+        <span class="rec">🟢 里親募集中</span>
+        <span class="cheer">♡ 応援 ${c.cheer}</span>
+        <img src="${P(c.id)}">
+        <div class="nm"><div class="n">${c.name}</div><div class="a">${c.age}・${c.breed}</div></div>
+      </div>
+      <div class="ai">
+        <div class="tr">${c.tr}</div>
+        <div class="cond"><div class="ck">お迎えの条件</div><div class="cv">${c.cond}</div></div>
+        <div class="btns"><div class="b1">お迎えを相談する</div><div class="b2">♡ 応援</div></div>
+      </div>
+    </div>`).join('')}
+
+    <div class="pcard">
+      <h3>📋 お迎えまでの流れ</h3>
+      <div class="stepflow">
+        <div class="stp"><div class="si">📱</div><div class="st">アプリで相談</div></div>
+        <div class="ar">›</div>
+        <div class="stp"><div class="si">🤝</div><div class="st">面談・お見合い</div></div>
+        <div class="ar">›</div>
+        <div class="stp"><div class="si">🏠</div><div class="st">トライアル</div></div>
+        <div class="ar">›</div>
+        <div class="stp"><div class="si">💛</div><div class="st">正式お迎え</div></div>
+      </div>
+      <div style="font-size:10.5px;color:var(--muted);margin-top:11px;line-height:1.6;text-align:center">
+        ※ 譲渡は面談・環境確認のうえ、スタッフが責任をもって進めます。<br>ワクチン・健康チェック済みの子をお届けします。
+      </div>
+    </div>
+
+    <div class="h-row"><h2>💛 卒業レポート</h2><a>もっと見る ›</a></div>
+    <div class="lead">アプリから巣立って、しあわせに暮らす子たち。里親さんからの近況が届きます。</div>
+    <div class="grad-report">
+      ${grads.map(g=>`<div class="gr"><div class="grp"><span class="h">💛</span><img src="${P(g.id)}"></div>
+      <div class="grt"><div class="n">${g.name}</div><div class="s">${g.s}</div></div></div>`).join('')}
+    </div>
+  </section>`;
+}
+
+function screenDaily(){
+  const c=byId(506); // ニア
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:16px">🎁 今日の一枚</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="daily-hero"><div class="dt">今日の一枚が届きました</div><div class="ds">毎日ひらくと、出勤猫のとっておきが1枚届く</div></div>
+    <div class="daily-card">
+      <div class="dp">
+        <span class="tag">🎁 8/13の一枚</span><span class="conf">🎉</span>
+        <img src="${P(c.id)}">
+        <div class="cap"><div class="n">${c.name}</div><div class="msg">おはよう！今日もレイクタウン店で待ってるにゃ🐾</div></div>
+      </div>
+      <div class="df">
+        <div class="streak">
+          <div class="sd on">🐾</div><div class="sd on">🐾</div><div class="sd on">🐾</div>
+          <div class="sd on">🐾</div><div class="sd on">🐾</div><div class="sd today">6</div><div class="sd">7</div>
+        </div>
+        <div style="text-align:center;font-size:11px;color:var(--mocha2);font-weight:700;margin-bottom:12px">連続ログイン <b style="color:var(--pink)">6日</b>！あと1日で「おやつ券」🐟</div>
+        <div class="db"><div class="b1">💌 アルバムに保存</div><div class="b2">↗ シェア</div></div>
+      </div>
+    </div>
+    <div class="daily-note">毎日ちがう出勤猫の写真が届きます。<br>推し猫が写った日はプッシュでお知らせ🐈</div>
+  </section>`;
+}
+
+function screenAnniv(){
+  const c=byId(510); // はちみつ
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:16px">🎂 記念日・バースデー</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="bday-hero">
+      <span class="em" style="left:12px;top:14px">🎈</span><span class="em" style="right:16px;top:20px">🎉</span>
+      <span class="em" style="left:24px;bottom:14px">🎊</span><span class="em" style="right:22px;bottom:18px">✨</span>
+      <div class="ph"><img src="${P(c.id)}"></div>
+      <div class="bt">🎂 今日は はちみつ のお誕生日！</div>
+      <div class="bs">2さいになりました。おめでとうのメッセージを送ろう🎁</div>
+    </div>
+
+    <div class="bday-ticket">
+      <div class="bi">🎟</div>
+      <div><div class="bt2">バースデー特典券が届きました</div><div class="bs2">今月ご来店で、記念フォト＋特別おやつをプレゼント</div></div>
+      <div class="use">使う</div>
+    </div>
+
+    <div class="h-row"><h2>💝 はちみつ との記念日</h2></div>
+    <div class="anniv-item"><div class="ai" style="background:#FBEFD6">🎂</div><div><div class="at">はちみつ お誕生日</div><div class="ad">2月14日 ・ 2さい</div></div><div class="abadge soon">今日！</div></div>
+    <div class="anniv-item"><div class="ai" style="background:var(--pink-soft)">💘</div><div><div class="at">はじめて会った日</div><div class="ad">2026/7/21 ・ 名古屋栄店</div></div><div class="abadge done">23日前</div></div>
+    <div class="anniv-item"><div class="ai" style="background:#D9E8DE">💯</div><div><div class="at">推し登録100日</div><div class="ad">2026/10/29 予定</div></div><div class="abadge done">あと77日</div></div>
+
+    <div class="h-row"><h2>📅 近日の記念日</h2></div>
+    <div class="anniv-item"><div class="ai" style="background:#FBEFD6">🎂</div><div><div class="at">れおん お誕生日</div><div class="ad">3月3日</div></div><div class="abadge soon">あと3日</div></div>
+    <div class="anniv-item"><div class="ai" style="background:#FBEFD6">🎂</div><div><div class="at">みずあめ お誕生日</div><div class="ad">9月2日</div></div><div class="abadge soon">あと20日</div></div>
+  </section>`;
+}
+
+function screenZukan(){
+  const found=[510,503,507,506,508,514,516,502,519]; // discovered ids
+  const cells=CATS.map(c=>({c,found:found.includes(c.id),isNew:c.id===519}));
+  // pad with placeholder locked cells (reuse real photos as silhouettes) to imply a larger dex
+  const notFound=cells.filter(x=>!x.found).map(x=>x.c);
+  const pads=[...notFound,...notFound,...notFound].map(c=>({c,found:false,isNew:false}));
+  const all=[...cells.filter(x=>x.found), ...cells.filter(x=>!x.found), ...pads].slice(0,18);
+  return `${statusbar}
+  <div class="appbar"><div style="font-family:'Zen Maru Gothic';font-weight:900;color:var(--mocha);font-size:16px">📖 猫あつめ図鑑</div><div class="bell">🔔</div></div>
+  <section class="pad">
+    <div class="zukan-head">
+      <div class="zt">出会った猫を、集めよう</div>
+      <div class="zbar"><i style="width:20%"></i></div>
+      <div class="zn"><span>発見 <b>28</b> 匹</span><span>全 142 匹 ・ コンプで限定バッジ🏅</span></div>
+    </div>
+    <div class="storebar" style="margin-top:14px">
+      <div class="chip on">ぜんぶ</div><div class="chip">名古屋栄店</div><div class="chip">心斎橋店</div><div class="chip">秋葉原店</div>
+    </div>
+    <div class="zukan-grid">
+      ${all.map(x=>`<div class="zcell ${x.found?'':'locked'}">
+        <div class="zp">${x.isNew?'<span class="new">NEW</span>':''}<img src="${P(x.c.id)}"></div>
+        <div class="zi"><div class="n">${x.found?x.c.name:'？？？'}</div><div class="s">${x.found?x.c.shop:'みはっけん'}</div></div>
+      </div>`).join('')}
+    </div>
+    <div class="daily-note">お店で出会うと図鑑にコレクション。<br>全店の子をコンプリートすると限定称号がもらえます🏅</div>
+  </section>`;
+}
+
+/* ---------- device assembly ---------- */
+const SCREENS = {
+  home:{fn:screenHome,label:"ホーム",icon:"🏠"},
+  today:{fn:screenToday,label:"出勤猫",icon:"📅"},
+  oshi:{fn:screenOshi,label:"推し",icon:"❤️"},
+  stamp:{fn:screenStamp,label:"スタンプ",icon:"🎫"},
+  goods:{fn:screenGoods,label:"グッズ",icon:"🛍"},
+};
+const TABS=["home","today","oshi","stamp","goods"];
+const DEVICES=[
+  {key:"home",title:"① ホーム"},
+  {key:"today",title:"② 今日の出勤猫"},
+  {key:"oshi",title:"③ 推し猫プロフィール"},
+  {key:"stamp",title:"④ スタンプ＆会員証"},
+  {key:"election",title:"⑤ 推し猫総選挙"},
+  {key:"goods",title:"⑥ グッズEC"},
+  {key:"album",title:"⑦ My猫アルバム"},
+  {key:"adopt",title:"⑧ 里親お迎え募集"},
+  {key:"daily",title:"⑨ 今日の一枚"},
+  {key:"anniv",title:"⑩ 記念日・バースデー"},
+  {key:"zukan",title:"⑪ 猫あつめ図鑑"},
+];
+const ALLFN={...SCREENS, election:{fn:screenElection,label:"総選挙",icon:"🗳"}, album:{fn:screenAlbum,label:"アルバム",icon:"📷"}, adopt:{fn:screenAdopt,label:"里親",icon:"🏠"}, daily:{fn:screenDaily,label:"今日の一枚",icon:"🎁"}, anniv:{fn:screenAnniv,label:"記念日",icon:"🎂"}, zukan:{fn:screenZukan,label:"図鑑",icon:"📖"}};
+
+function buildDevice(dev){
+  const wrap=document.createElement('div');
+  wrap.className='device-wrap';
+  const label=document.createElement('div');
+  label.className='device-label';
+  label.innerHTML=dev.title.replace(/(①|②|③|④|⑤|⑥)/,'<span>$1</span>');
+  const phone=document.createElement('div');
+  phone.className='phone';
+  const screen=document.createElement('div');
+  screen.className='screen';
+  const scroll=document.createElement('div');
+  scroll.className='scroll';
+  scroll.innerHTML=ALLFN[dev.key].fn();
+  const tabbar=document.createElement('div');
+  tabbar.className='tabbar';
+  tabbar.innerHTML=TABS.map(t=>`<div class="tab ${((dev.key===t)||(dev.key==='election'&&t==='home'))?'on':''}" data-tab="${t}"><div class="ti">${SCREENS[t].icon}</div><div>${SCREENS[t].label}</div></div>`).join('');
+  screen.appendChild(scroll);
+  screen.appendChild(tabbar);
+  phone.appendChild(screen);
+  wrap.appendChild(label);
+  wrap.appendChild(phone);
+
+  // interactions: navigate within this device
+  function render(key){
+    scroll.innerHTML=ALLFN[key].fn();
+    scroll.scrollTop=0;
+    label.innerHTML=(DEVICES.find(d=>d.key===key)?.title || ALLFN[key].label).replace(/(①|②|③|④|⑤|⑥)/,'<span>$1</span>');
+    tabbar.querySelectorAll('.tab').forEach(tb=>{
+      const on=(tb.dataset.tab===key)||(key==='election'&&tb.dataset.tab==='home');
+      tb.classList.toggle('on',on);
+    });
+  }
+  wrap.addEventListener('click',e=>{
+    const tab=e.target.closest('.tab');
+    if(tab){render(tab.dataset.tab);return;}
+    const go=e.target.closest('[data-goto]');
+    if(go){render(go.dataset.goto);}
+  });
+  return wrap;
+}
+
+const stage=document.getElementById('stage');
+DEVICES.forEach(d=>stage.appendChild(buildDevice(d)));
+</script>
+</body>
+</html>
